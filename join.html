@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join a workspace on BibleStudy</title>
+<!--
+  Where workspace invite links land:
+  https://logz00.github.io/bibleworkspace-legal/join.html?code=<code>
+
+  Messages and most apps only make https:// addresses tappable, so the app's
+  own biblestudy:// address cannot be sent directly. This page hands the code
+  to the app, or points to the App Store. The code never leaves the page: no
+  scripts, fonts or trackers are loaded from anywhere else.
+-->
+<style>
+  :root { --fg:#221E19; --muted:#7A7166; --bg:#F8F5EE; --card:#FFFDF8; --accent:#7A2F2A; --on-accent:#FFFDF8; --border:#E1D9CA; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#EAE3D6; --muted:#9A9082; --bg:#14120F; --card:#221E19; --accent:#B08D4C; --on-accent:#14120F; --border:#332D25; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         padding:40px 20px; background:var(--bg); color:var(--fg);
+         font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:460px; width:100%; text-align:center; }
+  h1 { font:600 2rem/1.2 Georgia,"Times New Roman",serif; margin:0 0 10px; }
+  p { margin:0 0 14px; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  .button { display:block; padding:15px; border-radius:12px; text-decoration:none; font-weight:600; margin-top:12px; }
+  .primary { background:var(--accent); color:var(--on-accent); }
+  .secondary { border:1px solid var(--border); background:var(--card); color:var(--fg); }
+  .steps { text-align:left; background:var(--card); border:1px solid var(--border); border-radius:12px;
+           padding:14px 18px 14px 38px; margin:26px 0 0; }
+  .steps li { margin:4px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div id="invite" hidden>
+    <h1>You're invited</h1>
+    <p>Someone has invited you to a shared workspace on BibleStudy, to read the Bible and take notes together.</p>
+    <a id="open" class="button primary" href="#">Open in BibleStudy</a>
+    <ol class="steps">
+      <li>Don't have BibleStudy yet? <a href="https://apps.apple.com/app/id6836137592">Get it from the App Store</a>.</li>
+      <li>Then come back to this page and tap <strong>Open in BibleStudy</strong>.</li>
+    </ol>
+    <p class="muted" style="margin-top:18px">Invite links work for 7 days. BibleStudy is for iPhone.</p>
+  </div>
+  <div id="broken" hidden>
+    <h1>This link is incomplete</h1>
+    <p>The invite address may have been cut short when it was copied. Ask the person who sent it for a new link.</p>
+    <a class="button secondary" href="https://apps.apple.com/app/id6836137592">BibleStudy on the App Store</a>
+  </div>
+  <noscript>
+    <h1>Join a workspace on BibleStudy</h1>
+    <p>This page needs JavaScript to open the app.</p>
+  </noscript>
+</main>
+<script>
+  // Only letters and digits, as the app makes them; anything else is not passed on.
+  var code = new URLSearchParams(location.search).get('code') || '';
+  if (/^[A-Za-z0-9]{20,40}$/.test(code)) {
+    document.getElementById('open').href = 'biblestudy://join/' + code;
+    document.getElementById('invite').hidden = false;
+  } else {
+    document.getElementById('broken').hidden = false;
+  }
+</script>
+</body>
+</html>
